@@ -38,6 +38,17 @@ def return_result(correct_word, user_input):
     return "".join(result)
 
 
+def load_stats(file_path="stats.json"):
+    if os.path.exists(file_path):
+        try:
+            with open(file_path, "r") as f:
+                return json.load(f)
+        except json.JSONDecodeError:
+            pass
+
+    return {"games_played": 0, "wins": 0, "current_streak": 0}
+
+
 def main():
     correct_word = get_random_word("words.csv")
     tries = 6
