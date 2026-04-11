@@ -9,15 +9,15 @@ def validate_input(word):
 
 
 def return_result(correct_word, user_input):
-    result = ""
+    result = []
 
-    for i in range(len(correct_word)):
-        if user_input[i] == correct_word[i]:
-            result += Fore.GREEN + user_input[i]
-        elif user_input[i] in correct_word:
-            result += Fore.YELLOW + user_input[i]
+    for i, ch in enumerate(user_input):
+        if ch == correct_word[i]
+            result.append(Fore.GREEN + ch)
+        elif ch in correct_word:
+            result.append(Fore.YELLOW + ch)
         else:
-            result += Fore.RED + user_input[i]
+            result.append(Fore.RED + ch)
 
     return result
 
