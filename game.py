@@ -60,18 +60,18 @@ def main():
     if not words_dict:
         print("Error: The words.json file is missing. Please create it first.")
         return
-    
+
     available_lengths = sorted(list(words_dict.keys()))
     stats = load_stats()
 
     while True:
         print("\n --- NEW GAME ---")
-        print(f"Available word lengths: {", ".join(map(str, available_lengths))}")
+        print(f"Available word lengths: {', '.join(map(str, available_lengths))}")
 
         while True:
             length_str = input("Choose word length: ").strip()
 
-            if length_str.isDigit() and int(length_str) in available_lengths:
+            if length_str.isdigit() and int(length_str) in available_lengths:
                 chosen_length = int(length_str)
                 break
 
@@ -87,13 +87,15 @@ def main():
             user_input = input("Word ").strip().lower()
 
             if len(user_input) != chosen_length or not user_input.isalpha():
-                print(f"Invalid input! The word must be exactly {chosen_length} letters long.")
+                print(
+                    f"Invalid input! The word must be exactly {chosen_length} letters long."
+                )
                 continue
 
             if user_input not in valid_words_set:
                 print("Word not in dictionary! Try again!")
                 continue
-            
+
             result = return_result(correct_word, user_input)
             print(result)
 
@@ -119,13 +121,14 @@ def main():
 
         win_rate = (stats["wins"] / stats["games_played"]) * 100
         print("\n--- STATS ---")
-        print(f"Games Played: {stats['games_played']} | Win Rate: {win_rate:.1f}% | Streak: {stats['current_steak']}")
+        print(
+            f"Games Played: {stats['games_played']} | Win Rate: {win_rate:.1f}% | Streak: {stats['current_streak']}"
+        )
 
         play_again = input("\nDo you want to play again? (y/n): ").strip().lower()
         if play_again != "y":
             print("Thanks for playing! See you next time.")
             break
-
 
 
 if __name__ == "__main__":
