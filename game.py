@@ -48,33 +48,65 @@ def load_stats(file_path="stats.json"):
 
     return {"games_played": 0, "wins": 0, "current_streak": 0}
 
-def save_stats(stats, file_path = "stats.json"):
+
+def save_stats(stats, file_path="stats.json"):
     with open(file_path, "w") as f:
         json.dump(stats, f)
 
 
 def main():
-    correct_word = get_random_word("words.csv")
-    tries = 6
+    words_dict = load_words_from_json("words.json")
 
-    while tries > 0:
-        user_input = input("Word: ").strip().lower()
+    if not words_dict:
+        print("Error: The words.json file is missing. Please create it first.")
+        return
+    
+    available_lengths = sorted(list(words_dict.keys()))
+    stats = load_stats()
 
-        if not validate_input(user_input, len(correct_word)):
-            print("Invalid input! Try again")
-            continue
+    while True:
+        print("\n --- NEW GAME ---")
+        print(f"Available word lengths: {", ".join(map(str, available_lengths))}")
 
-        result = return_result(correct_word, user_input)
-        print(result)
+        while True:
+            length_str = input("Choose word length: ").strip()
 
-        if user_input == correct_word:
-            print("You won!")
-            return
+            if length_str.isDigit() and int(length_str) in available_lengths:
+                chosen_length = int(length_str)
+                break
 
-        tries -= 1
-        print(f"Remaining tries: {tries}")
+            print("Invalid length. Please choose from the available options")
 
-    print(f"The correct word was {correct_word}")
+        valid_words_set = words_dict[chosen_length]
+        correct_word = random.choice(list(valid_words_set))
+
+        tries = 6
+        won = False
+
+        while tries > 0:
+            user_input = input("Word ").strip().lower()
+
+            if len(user_input) != chosen_length or not user_input.isalpha():
+                print(f"Invalid input! The word must be exactly {chosen_length} letters long.")
+                continue
+
+            if user_input not in valid_words_set:
+                print("Word not in dictionary! Try again!")
+                continue
+            
+            result = return_result(correct_word, user_input)
+            print(result)
+
+            if user_input == correct_word:
+                won = True
+                break
+
+            tries -= 1
+
+            if tries > 0:
+                print(f"Remaining tries: {tries}")
+                
+
 
 
 if __name__ == "__main__":
