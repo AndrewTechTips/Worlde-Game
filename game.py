@@ -1,7 +1,18 @@
 from colorama import Fore, Style, init
 import re
+import random
 
 init(autoreset=True)
+
+def get_random_word(file_path):
+    chosen = None
+
+    with open(file_path) as file:
+        for i, line in enumerate(file):
+            if random.randint(0, i) == 0:
+                chosen = line.strip()
+    
+    return chosen
 
 
 def validate_input(word, expected_length):
@@ -23,7 +34,7 @@ def return_result(correct_word, user_input):
 
 
 def main():
-    correct_word = "python"
+    correct_word = get_random_word("words.csv")
     tries = 6
 
     while tries > 0:
