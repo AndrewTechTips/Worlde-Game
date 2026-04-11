@@ -1,9 +1,12 @@
 import random
 import json
 import os
+import enchant
 from colorama import Fore, init
+from tabulate import tabulate
 
 init(autoreset=True)
+d = enchant.Dict("en_US")
 
 
 def load_words_from_json(file_path="words.json"):
@@ -54,6 +57,12 @@ def save_stats(stats, file_path="stats.json"):
         json.dump(stats, f)
 
 
+def print_stats(games_played, win_rate, current_streak):
+    table_data = [[games_played, f"{win_rate:.1f}", current_streak]]
+    headers = ["Games Played", "Win Rate", "Current Streak"]
+    print(tabulate(table_data, headers, tablefmt="fancy_grid"))
+
+
 def main():
     words_dict = load_words_from_json("words.json")
 
@@ -77,8 +86,7 @@ def main():
 
             print("Invalid length. Please choose from the available options")
 
-        valid_words_set = words_dict[chosen_length]
-        correct_word = random.choice(list(valid_words_set))
+        correct_word = random.choice(list(words_dict[chosen_length]))
 
         tries = 6
         won = False
@@ -86,13 +94,13 @@ def main():
         while tries > 0:
             user_input = input("Word ").strip().lower()
 
-            if len(user_input) != chosen_length or not user_input.isalpha():
+            if len(user_input) != chosen_length:
                 print(
                     f"Invalid input! The word must be exactly {chosen_length} letters long."
                 )
                 continue
 
-            if user_input not in valid_words_set:
+            if not d.check(user_input):
                 print("Word not in dictionary! Try again!")
                 continue
 
@@ -121,9 +129,7 @@ def main():
 
         win_rate = (stats["wins"] / stats["games_played"]) * 100
         print("\n--- STATS ---")
-        print(
-            f"Games Played: {stats['games_played']} | Win Rate: {win_rate:.1f}% | Streak: {stats['current_streak']}"
-        )
+        print_stats(stats["games_played"], win_rate, stats["current_streak"])
 
         play_again = input("\nDo you want to play again? (y/n): ").strip().lower()
         if play_again != "y":
