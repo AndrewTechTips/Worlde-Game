@@ -12,7 +12,7 @@ def return_result(correct_word, user_input):
     result = []
 
     for i, ch in enumerate(user_input):
-        if ch == correct_word[i]
+        if ch == correct_word[i]:
             result.append(Fore.GREEN + ch)
         elif ch in correct_word:
             result.append(Fore.YELLOW + ch)
