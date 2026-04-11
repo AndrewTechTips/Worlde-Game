@@ -105,7 +105,26 @@ def main():
 
             if tries > 0:
                 print(f"Remaining tries: {tries}")
-                
+
+        stats["games_played"] += 1
+        if won:
+            print("You won! Congratulations!")
+            stats["wins"] += 1
+            stats["current_streak"] += 1
+        else:
+            print(f"Game over! The correct word was: {correct_word.upper()}")
+            stats["current_streak"] = 0
+
+        save_stats(stats)
+
+        win_rate = (stats["wins"] / stats["games_played"]) * 100
+        print("\n--- STATS ---")
+        print(f"Games Played: {stats['games_played']} | Win Rate: {win_rate:.1f}% | Streak: {stats['current_steak']}")
+
+        play_again = input("\nDo you want to play again? (y/n): ").strip().lower()
+        if play_again != "y":
+            print("Thanks for playing! See you next time.")
+            break
 
 
 
