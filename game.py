@@ -10,20 +10,30 @@ def load_words_from_json(file_path="words.json"):
     try:
         with open(file_path, "r") as file:
             data = json.load(file)
-            return {int(length): set(words) for length, words in data.items()} 
+            return {int(length): set(words) for length, words in data.items()}
     except FileNotFoundError:
         return None
 
+
 def return_result(correct_word, user_input):
-    result = []
+    result = [""] * len(user_input)
+    correct_counts = {}
+
+    for char in correct_word:
+        correct_counts[char] = correct_counts.get(char, 0) + 1
 
     for i, ch in enumerate(user_input):
         if ch == correct_word[i]:
-            result.append(Fore.GREEN + ch)
-        elif ch in correct_word:
-            result.append(Fore.YELLOW + ch)
-        else:
-            result.append(Fore.RED + ch)
+            result[i] = Fore.GREEN + ch
+            correct_counts[ch] -= 1
+
+    for i, ch in enumerate(user_input):
+        if result[i] == "":
+            if correct_counts.get(ch, 0) > 0:
+                result[i] = Fore.YELLOW + ch
+                correct_counts[ch] -= 1
+            else:
+                result[i] = Fore.RED + ch
 
     return "".join(result)
 
