@@ -1,23 +1,18 @@
-from colorama import Fore, Style, init
-import re
 import random
+import json
+import os
+from colorama import Fore, init
 
 init(autoreset=True)
 
-def get_random_word(file_path):
-    chosen = None
 
-    with open(file_path) as file:
-        for i, line in enumerate(file):
-            if random.randint(0, i) == 0:
-                chosen = line.strip()
-    
-    return chosen
-
-
-def validate_input(word, expected_length):
-    return re.fullmatch(rf"[a-zA-Z]{{{expected_length}}}", word) is not None
-
+def load_words_from_json(file_path="words.json"):
+    try:
+        with open(file_path, "r") as file:
+            data = json.load(file)
+            return {int(length): set(words) for length, words in data.items()} 
+    except FileNotFoundError:
+        return None
 
 def return_result(correct_word, user_input):
     result = []
@@ -39,7 +34,7 @@ def main():
 
     while tries > 0:
         user_input = input("Word: ").strip().lower()
-    
+
         if not validate_input(user_input, len(correct_word)):
             print("Invalid input! Try again")
             continue
@@ -50,7 +45,7 @@ def main():
         if user_input == correct_word:
             print("You won!")
             return
-        
+
         tries -= 1
         print(f"Remaining tries: {tries}")
 
