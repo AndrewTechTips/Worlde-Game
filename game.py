@@ -48,6 +48,10 @@ def load_stats(file_path="stats.json"):
 
     return {"games_played": 0, "wins": 0, "current_streak": 0}
 
+def save_stats(stats, file_path = "stats.json"):
+    with open(file_path, "w") as f:
+        json.dump(stats, f)
+
 
 def main():
     correct_word = get_random_word("words.csv")
