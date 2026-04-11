@@ -1,6 +1,11 @@
 from colorama import Fore, Style, init
+import re
 
 init(autoreset=True)
+
+def validate_input():
+    return re.match(r"[a-zA-Z]{6}") is not None
+    
 
 def main():
     correct_word = "python"
@@ -16,7 +21,10 @@ def main():
             elif user_input[i] in correct_word:
                 result += Fore.YELLOW + user_input[i]
             else:
-                result += Fore.WHITE + user_input[i]
+                result += Fore.RED + user_input[i]
+            
+        if user_input == correct_word:
+            break
         
         tries -= 1
         print(result)
