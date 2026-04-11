@@ -28,14 +28,21 @@ def main():
 
     while tries != 0:
         user_input = input("Word: ")
+    
+        if not validate_input(user_input):
+            print("Invalid input! Try again")
+            continue
+
         result = return_result(correct_word, user_input)
 
         if user_input == correct_word:
             print(result)
-            break
+            tries = 0
         else:
             print(result)
             tries -= 1
+
+    print(f"The correct word was {correct_word}")
 
 
 if __name__ == "__main__":
