@@ -4,8 +4,8 @@ import re
 init(autoreset=True)
 
 
-def validate_input(word):
-    return re.fullmatch(r"[a-zA-Z]{6}", word) is not None
+def validate_input(word, expected_length):
+    return re.fullmatch(rf"[a-zA-Z]{{{expected_length}}}", word) is not None
 
 
 def return_result(correct_word, user_input):
@@ -19,7 +19,7 @@ def return_result(correct_word, user_input):
         else:
             result.append(Fore.RED + ch)
 
-    return result
+    return "".join(result)
 
 
 def main():
@@ -29,7 +29,7 @@ def main():
     while tries > 0:
         user_input = input("Word: ").strip().lower()
     
-        if not validate_input(user_input):
+        if not validate_input(user_input, len(correct_word)):
             print("Invalid input! Try again")
             continue
 
