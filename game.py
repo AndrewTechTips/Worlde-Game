@@ -26,21 +26,22 @@ def main():
     correct_word = "python"
     tries = 6
 
-    while tries != 0:
-        user_input = input("Word: ")
+    while tries > 0:
+        user_input = input("Word: ").strip().lower()
     
         if not validate_input(user_input):
             print("Invalid input! Try again")
             continue
 
         result = return_result(correct_word, user_input)
+        print(result)
 
         if user_input == correct_word:
-            print(result)
-            tries = 0
-        else:
-            print(result)
-            tries -= 1
+            print("You won!")
+            return
+        
+        tries -= 1
+        print(f"Remaining tries: {tries}")
 
     print(f"The correct word was {correct_word}")
 
