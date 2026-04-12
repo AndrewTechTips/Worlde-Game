@@ -2,7 +2,7 @@ import random
 import json
 import os
 import enchant
-from colorama import Fore, init
+from colorama import Fore, Style, init
 from tabulate import tabulate
 
 init(autoreset=True)
@@ -67,24 +67,30 @@ def main():
     words_dict = load_words_from_json("words.json")
 
     if not words_dict:
-        print("Error: The words.json file is missing. Please create it first.")
+        print(
+            Fore.RED + "Error: The words.json file is missing. Please create it first."
+        )
         return
 
     available_lengths = sorted(list(words_dict.keys()))
     stats = load_stats()
 
     while True:
-        print("\n --- NEW GAME ---")
+        print(Fore.CYAN + Style.BRIGHT + "\n━━━ NEW GAME ━━━")
         print(f"Available word lengths: {', '.join(map(str, available_lengths))}")
 
         while True:
-            length_str = input("Choose word length: ").strip()
+            length_str = input(
+                Style.BRIGHT + "Choose word length: " + Style.RESET_ALL
+            ).strip()
 
             if length_str.isdigit() and int(length_str) in available_lengths:
                 chosen_length = int(length_str)
                 break
 
-            print("Invalid length. Please choose from the available options")
+            print(
+                Fore.YELLOW + "Invalid length. Please choose from the available options"
+            )
 
         correct_word = random.choice(list(words_dict[chosen_length]))
 
@@ -92,20 +98,23 @@ def main():
         won = False
 
         while tries > 0:
-            user_input = input("Word: ").strip().lower()
+            user_input = (
+                input(Style.BRIGHT + "Word: " + Style.RESET_ALL).strip().lower()
+            )
 
             if len(user_input) != chosen_length:
                 print(
-                    f"Invalid input! The word must be exactly {chosen_length} letters long."
+                    Fore.YELLOW
+                    + f"Invalid input! The word must be exactly {chosen_length} letters long."
                 )
                 continue
 
             if not d.check(user_input):
-                print("Word not in dictionary! Try again!")
+                print(Fore.YELLOW + "Word not in dictionary! Try again!")
                 continue
 
             result = return_result(correct_word, user_input)
-            print(result)
+            print("  " + result)
 
             if user_input == correct_word:
                 won = True
@@ -114,30 +123,34 @@ def main():
             tries -= 1
 
             if tries > 0:
-                print(f"Remaining tries: {tries}")
+                print(Fore.LIGHTBLACK_EX + f"Remaining tries: {tries}")
 
         stats["games_played"] += 1
         if won:
-            print("You won! Congratulations!")
+            print(Fore.GREEN + Style.BRIGHT + "\nYou won! Congratulations!")
             stats["wins"] += 1
             stats["current_streak"] += 1
             if stats["current_streak"] > stats["max_streak"]:
                 stats["max_streak"] = stats["current_streak"]
 
         else:
-            print(f"Game over! The correct word was: {correct_word.upper()}")
-            stats["max_streak"] = stats["current_streak"]
+            print(Fore.RED + Style.BRIGHT + f"Game over! The correct word was: {correct_word.upper()}")
             stats["current_streak"] = 0
 
         save_stats(stats)
 
         win_rate = (stats["wins"] / stats["games_played"]) * 100
-        print("\n--- STATS ---")
-        print_stats(stats["games_played"], win_rate, stats["current_streak"], stats["max_streak"])
+        print(Fore.CYAN + Style.BRIGHT + "\n━━━ STATS ━━━")
+        print_stats(
+            stats["games_played"],
+            win_rate,
+            stats["current_streak"],
+            stats["max_streak"],
+        )
 
-        play_again = input("\nDo you want to play again? (y/n): ").strip().lower()
+        play_again = input(Style.BRIGHT + "\nDo you want to play again? (y/n): " + Style.RESET_ALL).strip().lower()
         if play_again != "y":
-            print("Thanks for playing! See you next time.")
+            print(Fore.CYAN + "Thanks for playing! See you next time.")
             break
 
 
