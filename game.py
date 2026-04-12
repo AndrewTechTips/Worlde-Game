@@ -49,7 +49,7 @@ def load_stats(file_path="stats.json"):
         except json.JSONDecodeError:
             pass
 
-    return {"games_played": 0, "wins": 0, "current_streak": 0}
+    return {"games_played": 0, "wins": 0, "current_streak": 0, "max_streak": 0}
 
 
 def save_stats(stats, file_path="stats.json"):
@@ -57,9 +57,9 @@ def save_stats(stats, file_path="stats.json"):
         json.dump(stats, f)
 
 
-def print_stats(games_played, win_rate, current_streak):
-    table_data = [[games_played, f"{win_rate:.1f}", current_streak]]
-    headers = ["Games Played", "Win Rate", "Current Streak"]
+def print_stats(games_played, win_rate, current_streak, max_streak):
+    table_data = [[games_played, f"{win_rate:.1f}", current_streak, max_streak]]
+    headers = ["Games Played", "Win Rate", "Current Streak", "Max Streak"]
     print(tabulate(table_data, headers, tablefmt="fancy_grid"))
 
 
@@ -92,7 +92,7 @@ def main():
         won = False
 
         while tries > 0:
-            user_input = input("Word ").strip().lower()
+            user_input = input("Word: ").strip().lower()
 
             if len(user_input) != chosen_length:
                 print(
@@ -121,15 +121,19 @@ def main():
             print("You won! Congratulations!")
             stats["wins"] += 1
             stats["current_streak"] += 1
+            if stats["current_streak"] > stats["max_streak"]:
+                stats["max_streak"] = stats["current_streak"]
+
         else:
             print(f"Game over! The correct word was: {correct_word.upper()}")
+            stats["max_streak"] = stats["current_streak"]
             stats["current_streak"] = 0
 
         save_stats(stats)
 
         win_rate = (stats["wins"] / stats["games_played"]) * 100
         print("\n--- STATS ---")
-        print_stats(stats["games_played"], win_rate, stats["current_streak"])
+        print_stats(stats["games_played"], win_rate, stats["current_streak"], stats["max_streak"])
 
         play_again = input("\nDo you want to play again? (y/n): ").strip().lower()
         if play_again != "y":
