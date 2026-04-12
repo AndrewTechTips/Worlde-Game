@@ -1,5 +1,20 @@
 {
-  "4": ["code", "data", "test", "game"],
-  "5": ["apple", "grape", "stone", "water", "hello"],
-  "6": ["python", "random", "yellow", "player"]
+  "4": [
+    "bear", "bird", "cold", "fast", "fire",
+    "fish", "game", "leaf", "moon", "play",
+    "rock", "slow", "song", "star", "time",
+    "tree", "warm", "wind", "word", "rain"
+  ],
+  "5": [
+    "apple", "bread", "chair", "dance", "eagle",
+    "fruit", "ghost", "house", "juice", "knife",
+    "lemon", "mouse", "night", "ocean", "piano",
+    "queen", "river", "snake", "train", "water"
+  ],
+  "6": [
+    "animal", "banana", "castle", "dragon", "forest",
+    "guitar", "island", "jungle", "knight", "lizard",
+    "monkey", "nature", "orange", "planet", "puzzle",
+    "rabbit", "rocket", "silver", "turtle", "window"
+  ]
 }
